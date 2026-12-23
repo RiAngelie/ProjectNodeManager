@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>ProjectNodeManager</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\app.ico</ApplicationIcon>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <Platforms>x64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.MSIX" Version="1.7.261119100" />
+  </ItemGroup>
+
+  <!--
+    在 Visual Studio 里构建时 VsInstallRoot 一定有值，但只装 C# 工作负载的 VS 没有 VC\Tools\MSVC 目录。
+    Microsoft.UI.Xaml.Markup.Compiler.interop.targets 的 GetVCInstallPath 会无条件枚举该目录来推算
+    MSVC 版本（VCInstallPath32/64 只用于 C++ XAML 代码生成，C# 工程用不到），目录不存在就会抛
+    DirectoryNotFoundException，表现为 “GetLatestMSVCVersion 任务意外失败”。
+    这里在目录缺失时先给出占位值，让该 target 因 VCInstallPath 已有值而整体跳过；
+    装了 C++ 工作负载则保持原有探测逻辑。
+  -->
+  <PropertyGroup Condition="'$(VsInstallRoot)' != '' and !Exists('$(VsInstallRoot)VC\Tools\MSVC')">
+    <VCInstallPath32>$(VsInstallRoot)VC\Tools\MSVC\_missing_\bin\HostX64\x86\vcmeta.dll</VCInstallPath32>
+    <VCInstallPath64>$(VsInstallRoot)VC\Tools\MSVC\_missing_\bin\HostX64\x64\vcmeta.dll</VCInstallPath64>
+  </PropertyGroup>
+
+</Project>

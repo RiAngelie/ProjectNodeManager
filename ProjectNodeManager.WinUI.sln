@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37502.11 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProjectNodeManager.WinUI", "ProjectNodeManager.WinUI.csproj", "{226FB145-F2A7-999D-1EF0-3C987287A319}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{226FB145-F2A7-999D-1EF0-3C987287A319}.Debug|x64.ActiveCfg = Debug|x64
+		{226FB145-F2A7-999D-1EF0-3C987287A319}.Debug|x64.Build.0 = Debug|x64
+		{226FB145-F2A7-999D-1EF0-3C987287A319}.Release|x64.ActiveCfg = Release|x64
+		{226FB145-F2A7-999D-1EF0-3C987287A319}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {60B8DDEC-613F-482E-A26D-BF50916E2BC2}
+	EndGlobalSection
+EndGlobal
